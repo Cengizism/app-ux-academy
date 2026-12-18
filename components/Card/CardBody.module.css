@@ -1,3 +1,5 @@
+@reference "../../pages/tailwind.css";
+
 .portableText {
   @apply text-lg leading-relaxed;
 }
