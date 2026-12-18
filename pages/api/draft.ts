@@ -1,14 +1,14 @@
+import { validatePreviewUrl } from '@sanity/preview-url-secret'
 import {
   apiVersion,
   dataset,
-  previewSecretId,
+  DRAFT_MODE_ROUTE,
   projectId,
   useCdn,
 } from 'lib/sanity.api'
 import { cardBySlugQuery } from 'lib/sanity.queries'
 import type { NextApiRequest, NextApiResponse } from 'next'
 import { createClient } from 'next-sanity'
-import { isValidSecret } from 'sanity-plugin-iframe-pane/is-valid-secret'
 
 function redirectToPreview(
   res: NextApiResponse<string | void>,
@@ -41,11 +41,13 @@ export default async function preview(
   const client = _client.withConfig({ token })
 
   // Ensure the actor attempting to start Draft Mode is allowed to do so
-  const validSecret = await isValidSecret(
+  const secret = Array.isArray(req.query.secret)
+    ? req.query.secret[0]
+    : req.query.secret
+  const validSecret = await validatePreviewUrl(
     client,
-    previewSecretId,
-    Array.isArray(req.query.secret) ? req.query.secret[0] : req.query.secret,
-  )
+    `https://example.com${DRAFT_MODE_ROUTE}?sanity-preview-secret=${secret}`,
+  ).then((result) => result.isValid)
   if (!validSecret) {
     return res.status(401).send('Invalid secret')
   }

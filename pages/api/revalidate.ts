@@ -24,6 +24,7 @@
 
 import { apiVersion, dataset, projectId } from 'lib/sanity.api'
 import type { NextApiRequest, NextApiResponse } from 'next'
+import { NextRequest } from 'next/server'
 import {
   createClient,
   groq,
@@ -32,7 +33,24 @@ import {
 } from 'next-sanity'
 import { parseBody, type ParsedBody } from 'next-sanity/webhook'
 
-export { config } from 'next-sanity/webhook'
+export const config = {
+  api: {
+    bodyParser: false,
+  },
+}
+
+async function asWebRequest(req: NextApiRequest): Promise<NextRequest> {
+  const chunks: Buffer[] = []
+  for await (const chunk of req) {
+    chunks.push(Buffer.from(chunk))
+  }
+  const signature = req.headers['sanity-webhook-signature']
+  return new NextRequest('https://example.com/api/revalidate', {
+    method: 'POST',
+    headers: signature ? { 'sanity-webhook-signature': String(signature) } : {},
+    body: Buffer.concat(chunks).toString('utf8'),
+  })
+}
 
 export default async function revalidate(
   req: NextApiRequest,
@@ -40,7 +58,7 @@ export default async function revalidate(
 ) {
   try {
     const { body, isValidSignature } = await parseBody(
-      req,
+      await asWebRequest(req),
       process.env.SANITY_REVALIDATE_SECRET,
     )
     if (!isValidSignature) {
