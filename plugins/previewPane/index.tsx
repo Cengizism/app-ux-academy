@@ -7,8 +7,8 @@
 import { DRAFT_MODE_ROUTE } from 'lib/sanity.api'
 import { DefaultDocumentNodeResolver } from 'sanity/structure'
 import { Iframe, type IframeOptions } from 'sanity-plugin-iframe-pane'
-import sourceType from 'schemas/source'
 import cardType from 'schemas/card'
+import sourceType from 'schemas/source'
 
 import SourceAvatarPreviewPane from './SourceAvatarPreviewPane'
 

@@ -5,14 +5,13 @@ import { settingsPlugin, settingsStructure } from 'plugins/settings'
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { unsplashImageAsset } from 'sanity-plugin-asset-source-unsplash'
-
-import pathType from 'schemas/path'
-import deckType from 'schemas/deck'
-import categoryType from 'schemas/category'
-import cardType from 'schemas/card'
 import blockContentType from 'schemas/blockContent'
-import sourceType from 'schemas/source'
+import cardType from 'schemas/card'
+import categoryType from 'schemas/category'
+import deckType from 'schemas/deck'
+import pathType from 'schemas/path'
 import settingsType from 'schemas/settings'
+import sourceType from 'schemas/source'
 
 const schemaTypes = [
   pathType,

@@ -1,6 +1,6 @@
 import Skeleton from 'components/Skeleton'
-import { iThumb } from 'components/Thumb'
 import Thumb from 'components/Thumb'
+import { iThumb } from 'components/Thumb'
 import { findCard } from 'lib/decks.api'
 import * as demo from 'lib/demo.data'
 import { GetStaticProps, GetStaticPropsResult } from 'next'

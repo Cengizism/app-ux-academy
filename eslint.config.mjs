@@ -1,7 +1,7 @@
 import nextPlugin from "@next/eslint-plugin-next";
+import tsParser from "@typescript-eslint/parser";
 import reactHooks from "eslint-plugin-react-hooks";
 import simpleImportSort from "eslint-plugin-simple-import-sort";
-import tsParser from "@typescript-eslint/parser";
 
 const files = ["**/*.{js,jsx,mjs,ts,tsx}"];
 

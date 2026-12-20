@@ -1,5 +1,5 @@
-import { iThumb } from './Thumb'
 import Thumb from './Thumb'
+import { iThumb } from './Thumb'
 
 interface PageProps {
   title: string
